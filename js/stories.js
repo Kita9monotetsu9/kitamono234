@@ -214,7 +214,7 @@ const escapeHtml = (value) =>
 function brand(showKicker = true) {
   const brandName = showKicker ? "ものがたりモノレール" : "北モノ13駅小説";
   return `
-    <a class="brand" href="./index.html#top" aria-label="${brandName} トップへ">
+    <a class="brand" href="./novel.html#top" aria-label="${brandName} トップへ">
       <span>
         ${showKicker ? '<span class="brand-kicker">KITAKYUSHU MONORAIL</span>' : ""}
         <span class="brand-name">${brandName}</span>
@@ -242,7 +242,7 @@ function renderStory(requestedId) {
     ? "BONUS STORY"
     : `STATION STORY ${String(story.id).padStart(2, "0")}`;
   const nextStoryLabel = "NEXT STATION STORY";
-  const nextStoryHref = isLastStory ? "./index.html" : `./index.html?station=${nextStory.id}`;
+  const nextStoryHref = isLastStory ? "./novel.html" : `./novel.html?station=${nextStory.id}`;
   const nextStoryCard = isLastStory
     ? `
       <span class="next-station-main bonus-story-link">
