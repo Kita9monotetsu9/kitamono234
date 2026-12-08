@@ -10,24 +10,6 @@
     <meta name="theme-color" content="#fffdf9" />
     <meta name="mobile-web-app-capable" content="yes" />
     <title>ものがたりモノレール｜北九州モノレール13駅の小説</title>
-    <script>
-      const requestedStation = new URLSearchParams(window.location.search).has("station");
-      const novelNavigationAllowed =
-        sessionStorage.getItem("monorailNovelNavigation") === "allowed";
-
-      sessionStorage.removeItem("monorailChoice");
-      sessionStorage.removeItem("monorailNovelNavigation");
-
-      if (!requestedStation && !novelNavigationAllowed) {
-        window.location.replace("./choice.html");
-      }
-
-      window.addEventListener("pageshow", (event) => {
-        if (event.persisted && !requestedStation) {
-          window.location.replace("./choice.html");
-        }
-      });
-    </script>
     <link rel="stylesheet" href="style.css" />
     <!-- figma:head-end -->
   </head>
