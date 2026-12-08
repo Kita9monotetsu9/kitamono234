@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" class="choice-document">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -8,146 +8,20 @@
     />
     <meta name="theme-color" content="#302f25" />
     <title>ものがたりモノレール｜遊び方を選ぶ</title>
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-
-      html,
-      body {
-        width: 100%;
-        min-height: 100%;
-        margin: 0;
-      }
-
-      body {
-        min-height: 100dvh;
-        overflow: hidden;
-        background: #171713;
-        display: grid;
-        place-items: center;
-      }
-
-      .device-screen {
-        position: relative;
-        width: min(100%, 430px);
-        height: 100dvh;
-        overflow: hidden;
-        background: #302f25;
-      }
-
-      .choice-background {
-        position: absolute;
-        inset: 0;
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      .choice-screen {
-        position: absolute;
-        z-index: 1;
-        top: 50%;
-        left: 50%;
-        width: min(100%, calc(100dvh * 797 / 1109));
-        aspect-ratio: 797 / 1109;
-        overflow: hidden;
-        transform: translate(-50%, -50%);
-      }
-
-      .choice-artwork {
-        display: block;
-        width: 100%;
-        height: 100%;
-      }
-
-      .station-clock {
-        position: absolute;
-        z-index: 2;
-        top: 19.4%;
-        left: 50.1%;
-        width: 15.8%;
-        aspect-ratio: 1;
-        pointer-events: none;
-        transform: translate(-50%, -50%);
-      }
-
-      .clock-hand {
-        position: absolute;
-        left: 50%;
-        bottom: 50%;
-        border-radius: 999px;
-        background: #090806;
-        transform-origin: 50% 100%;
-      }
-
-      .clock-hand-hour {
-        width: 3px;
-        height: 27%;
-      }
-
-      .clock-hand-minute {
-        width: 2px;
-        height: 37%;
-      }
-
-      .clock-hand-second {
-        width: 1px;
-        height: 41%;
-        background: #a64236;
-      }
-
-      .clock-pin {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 8px;
-        aspect-ratio: 1;
-        border-radius: 50%;
-        background: #090806;
-        transform: translate(-50%, -50%);
-      }
-
-      .choice-link {
-        position: absolute;
-        z-index: 1;
-        top: 0;
-        bottom: 0;
-        width: 50%;
-        padding: 0;
-        border: 0;
-        cursor: pointer;
-        background: transparent;
-        -webkit-tap-highlight-color: transparent;
-      }
-
-      .choice-link:first-of-type {
-        left: 0;
-      }
-
-      .choice-link:last-of-type {
-        right: 0;
-      }
-
-      .choice-link:focus-visible {
-        outline: 4px solid #ffffff;
-        outline-offset: -8px;
-      }
-    </style>
+    <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
+  <body class="choice-page">
     <main class="device-screen">
       <img
         class="choice-background"
-        src="./image/gradation-02aa-mono.png"
+        src="image/gradation-02aa-mono.png"
         alt=""
         aria-hidden="true"
       />
       <section class="choice-screen" aria-label="遊び方を選ぶ">
         <img
           class="choice-artwork"
-          src="./image/kitamono-home-choice-mono.png"
+          src="image/kitamono-home-chose-mono.png"
           alt="ゲームまたは小説を選んでタップ"
         />
         <div class="station-clock" aria-hidden="true">
@@ -170,36 +44,6 @@
         ></button>
       </section>
     </main>
-    <script>
-      const clockHands = {
-        hour: document.querySelector(".clock-hand-hour"),
-        minute: document.querySelector(".clock-hand-minute"),
-        second: document.querySelector(".clock-hand-second"),
-      };
-
-      const updateClock = () => {
-        const now = new Date();
-        const seconds = now.getSeconds() + now.getMilliseconds() / 1000;
-        const minutes = now.getMinutes() + seconds / 60;
-        const hours = (now.getHours() % 12) + minutes / 60;
-
-        clockHands.hour.style.transform = `translateX(-50%) rotate(${hours * 30}deg)`;
-        clockHands.minute.style.transform = `translateX(-50%) rotate(${minutes * 6}deg)`;
-        clockHands.second.style.transform = `translateX(-50%) rotate(${seconds * 6}deg)`;
-      };
-
-      updateClock();
-      window.setInterval(updateClock, 250);
-
-      document.querySelectorAll(".choice-link").forEach((button) => {
-        button.addEventListener("click", (event) => {
-          if (!event.isTrusted) return;
-          if (button.dataset.destination === "./novel.html") {
-            sessionStorage.setItem("monorailNovelNavigation", "allowed");
-          }
-          window.location.assign(button.dataset.destination);
-        });
-      });
-    </script>
+    <script type="module" src="stories.js"></script>
   </body>
 </html>
