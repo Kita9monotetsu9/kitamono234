@@ -1247,3 +1247,130 @@ footer > small {
     animation: none;
   }
 }
+
+/* Choice page */
+.choice-document,
+.choice-page {
+  height: 100%;
+  margin: 0;
+  width: 100%;
+}
+
+.choice-document {
+  background: #171713;
+}
+
+.choice-page {
+  background: #171713;
+  display: grid;
+  min-height: 100dvh;
+  overflow: hidden;
+  place-items: center;
+}
+
+.device-screen {
+  background: #302f25;
+  height: 100dvh;
+  overflow: hidden;
+  position: relative;
+  width: min(100%, 430px);
+}
+
+.choice-background {
+  display: block;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  position: absolute;
+  width: 100%;
+}
+
+.choice-screen {
+  aspect-ratio: 797 / 1109;
+  left: 50%;
+  overflow: hidden;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(100%, calc(100dvh * 797 / 1109));
+  z-index: 1;
+}
+
+.choice-artwork {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.station-clock {
+  aspect-ratio: 1;
+  left: 50.1%;
+  pointer-events: none;
+  position: absolute;
+  top: 19.4%;
+  transform: translate(-50%, -50%);
+  width: 15.8%;
+  z-index: 2;
+}
+
+.clock-hand {
+  background: #090806;
+  border-radius: 999px;
+  bottom: 50%;
+  left: 50%;
+  position: absolute;
+  transform-origin: 50% 100%;
+}
+
+.clock-hand-hour {
+  height: 27%;
+  width: 3px;
+}
+
+.clock-hand-minute {
+  height: 37%;
+  width: 2px;
+}
+
+.clock-hand-second {
+  background: #a64236;
+  height: 41%;
+  width: 1px;
+}
+
+.clock-pin {
+  aspect-ratio: 1;
+  background: #090806;
+  border-radius: 50%;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+}
+
+.choice-link {
+  -webkit-tap-highlight-color: transparent;
+  background: transparent;
+  border: 0;
+  bottom: 0;
+  cursor: pointer;
+  padding: 0;
+  position: absolute;
+  top: 0;
+  width: 50%;
+  z-index: 3;
+}
+
+.choice-link:first-of-type {
+  left: 0;
+}
+
+.choice-link:last-of-type {
+  right: 0;
+}
+
+.choice-link:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: -8px;
+}
