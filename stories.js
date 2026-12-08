@@ -313,7 +313,66 @@ function renderStory(requestedId) {
   `;
 }
 
+function setupChoicePage() {
+  const choicePage = document.querySelector(".choice-page");
+  if (!choicePage) return;
+
+  const clockHands = {
+    hour: document.querySelector(".clock-hand-hour"),
+    minute: document.querySelector(".clock-hand-minute"),
+    second: document.querySelector(".clock-hand-second"),
+  };
+
+  const updateClock = () => {
+    const now = new Date();
+    const seconds = now.getSeconds() + now.getMilliseconds() / 1000;
+    const minutes = now.getMinutes() + seconds / 60;
+    const hours = (now.getHours() % 12) + minutes / 60;
+
+    clockHands.hour.style.transform = `translateX(-50%) rotate(${hours * 30}deg)`;
+    clockHands.minute.style.transform = `translateX(-50%) rotate(${minutes * 6}deg)`;
+    clockHands.second.style.transform = `translateX(-50%) rotate(${seconds * 6}deg)`;
+  };
+
+  updateClock();
+  window.setInterval(updateClock, 250);
+
+  document.querySelectorAll(".choice-link").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      if (!event.isTrusted) return;
+      if (button.dataset.destination === "./novel.html") {
+        sessionStorage.setItem("monorailNovelNavigation", "allowed");
+      }
+      window.location.assign(button.dataset.destination);
+    });
+  });
+}
+
+function enforceNovelChoice() {
+  if (!window.location.pathname.endsWith("/novel.html")) return;
+
+  const hasRequestedStation = new URLSearchParams(window.location.search).has("station");
+  const novelNavigationAllowed =
+    sessionStorage.getItem("monorailNovelNavigation") === "allowed";
+
+  sessionStorage.removeItem("monorailChoice");
+  sessionStorage.removeItem("monorailNovelNavigation");
+
+  if (!hasRequestedStation && !novelNavigationAllowed) {
+    window.location.replace("./choice.html");
+  }
+
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted && !hasRequestedStation) {
+      window.location.replace("./choice.html");
+    }
+  });
+}
+
+setupChoicePage();
+enforceNovelChoice();
+
 const requestedStation = Number(new URLSearchParams(window.location.search).get("station"));
-if (stories.some((story) => story.id === requestedStation)) {
+if (root && stories.some((story) => story.id === requestedStation)) {
   renderStory(requestedStation);
 }
