@@ -1,7 +1,7 @@
 // 選択画面用の遷移処理
 // GitHub Pages で公開した各リポジトリのURLに置き換えてください。
 const GAME_URL = "https://s245054.github.io/train-seat-game/";
-const NOVEL_URL = "https://kita9monotetsu9.github.io/kitamono13novel-home/novel.html";
+const NOVEL_URL = "https://kita9monotetsu9.github.io/kitamono13novel-home/";
 
 function setupChoicePage() {
   const choicePage = document.querySelector(".choice-page");
