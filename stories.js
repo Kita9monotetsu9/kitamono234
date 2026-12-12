@@ -30,12 +30,12 @@ function setupChoicePage() {
     window.setInterval(updateClock, 250);
   }
 
-  document.querySelectorAll(".choice-link").forEach((button) => {
+  document.querySelectorAll(".choice-link").forEach((button, index) => {
     button.addEventListener("click", (event) => {
       if (!event.isTrusted) return;
 
-      // 元の stories.js で小説リンクに使われていた識別子を利用します。
-      const isNovelChoice = button.dataset.destination === "./novel.html";
+      // 左側（先頭）をゲーム、右側（2番目）を小説として扱います。
+      const isNovelChoice = index === 1;
       const destination = isNovelChoice ? NOVEL_URL : GAME_URL;
 
       if (isNovelChoice) {
