@@ -240,6 +240,42 @@
   text-align: center;
 }
 
+.novel-home-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+.novel-home-nav .brand {
+  grid-column: 2;
+  min-height: 44px;
+}
+
+.gate-link {
+  align-items: center;
+  color: #62594c;
+  display: flex;
+  font-family: "Shippori Mincho", serif;
+  font-size: 14px;
+  min-height: 44px;
+  min-width: 44px;
+  text-underline-offset: 0.25em;
+}
+
+.gate-link-header {
+  grid-column: 1;
+  justify-self: start;
+  text-decoration: none;
+}
+
+.gate-link-header:hover {
+  text-decoration: underline;
+}
+
+.gate-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 .hero {
   align-items: center;
   background: var(--cream);
@@ -794,6 +830,7 @@
 }
 
 footer {
+  position: relative;
   background: var(--navy-dark);
   color: var(--muted);
   overflow: hidden;
@@ -819,6 +856,13 @@ footer > small {
   overflow: hidden;
   position: relative;
   width: calc(100% + 48px);
+}
+
+.gate-link-footer {
+  justify-content: center;
+  margin: 28px auto 0;
+  text-align: center;
+  width: fit-content;
 }
 
 .footer-train {
@@ -1006,15 +1050,16 @@ footer > small {
   line-height: 2.35;
   padding: 54px 30px;
 }
-.story-article > p:not(:last-child) {
-  margin-bottom: 34px;
+.story-article > .story-paragraph {
+  margin: 0 0 1em;
 }
 .opening-mark {
   color: var(--coral);
+  margin-bottom: 34px;
   text-align: center;
 }
 .drop-cap::first-letter {
-  color: var(--coral);
+  color: #333333;
   float: left;
   font-size: 46px;
   line-height: 0.9;
@@ -1056,6 +1101,26 @@ footer > small {
 .next-story > a:first-of-type:active {
   background: #ddd7cc;
   transform: scale(0.99);
+}
+.novel-home-back {
+  align-items: center;
+  color: #6b665e;
+  display: flex;
+  font-family: "Shippori Mincho", serif;
+  font-size: 14px;
+  justify-content: center;
+  margin: 16px auto 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 8px;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  width: fit-content;
+}
+.novel-home-back:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 .next-station-main {
   align-items: baseline;
@@ -1102,9 +1167,15 @@ footer > small {
 }
 .story-footer {
   align-items: center;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
   justify-content: space-between;
-  padding-top: 24px;
+  min-height: 190px;
+  padding: 44px 24px 18px;
+}
+
+.story-footer .footer-train-track {
+  grid-column: 1 / -1;
 }
 
 @media (max-width: 499px) {
@@ -1273,7 +1344,7 @@ footer > small {
   height: 100dvh;
   overflow: hidden;
   position: relative;
-  width: min(100%, 430px);
+  width: min(430px, 100vw);
 }
 
 .choice-background {
@@ -1292,7 +1363,7 @@ footer > small {
   position: absolute;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: min(100%, calc(100dvh * 797 / 1109));
+  width: min(430px, 100vw, calc(100dvh * 797 / 1109));
   z-index: 1;
 }
 
@@ -1373,4 +1444,31 @@ footer > small {
 .choice-link:focus-visible {
   outline: 4px solid #fff;
   outline-offset: -8px;
+}
+
+/*訪問者数*/
+.visitor-counter {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  display: block;
+  text-align: center;
+  padding: 6px 12px;
+  background: #FCFBF8;
+  border: 1px solid #A49B8A;
+  border-radius: 8px;
+  color: #A49B8A;
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.visitor-counter::before {
+  content: "訪問者数" !important;
+  display: block !important;
+  color: #A49B8A;
+  font-size: 10px;
+  font-weight: normal;
+  line-height: 1.5;
+  margin-bottom: 2px;
 }
