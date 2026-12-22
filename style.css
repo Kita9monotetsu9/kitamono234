@@ -830,7 +830,6 @@
 }
 
 footer {
-  position: relative;
   background: var(--navy-dark);
   color: var(--muted);
   overflow: hidden;
@@ -1444,31 +1443,4 @@ footer > small {
 .choice-link:focus-visible {
   outline: 4px solid #fff;
   outline-offset: -8px;
-}
-
-/*訪問者数*/
-.visitor-counter {
-  position: absolute;
-  top: 12px;
-  right: 16px;
-  display: block;
-  text-align: center;
-  padding: 6px 12px;
-  background: #FCFBF8;
-  border: 1px solid #A49B8A;
-  border-radius: 8px;
-  color: #A49B8A;
-  font-size: 16px;
-  font-weight: bold;
-  line-height: 1.4;
-}
-
-.visitor-counter::before {
-  content: "訪問者数" !important;
-  display: block !important;
-  color: #A49B8A;
-  font-size: 10px;
-  font-weight: normal;
-  line-height: 1.5;
-  margin-bottom: 2px;
 }
